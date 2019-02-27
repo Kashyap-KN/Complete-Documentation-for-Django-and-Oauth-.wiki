@@ -161,3 +161,19 @@ htop
 ```bash
 sudo /etc/init.d/nginx restart
 ```
+
+## Note:
+
+****When adding any sensitive information like secret key or OAuth keys for social login , initialize the values in `settings.py` and then add the actual values in `local_settings.py` for security purposes. Also the `local_settings.py` must be kept only locally and should not be pushed to github repos.(Ref example below)****
+
+****`settings.py`****
+```
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = ""
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = ""
+```
+
+****`local_settings.py`****
+```
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
+```
