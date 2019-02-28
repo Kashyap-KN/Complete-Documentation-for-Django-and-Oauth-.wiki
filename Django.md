@@ -22,11 +22,15 @@ tar -xzvf 123.tgz
 sudo apt-get install libssl-dev
 sudo apt-get install mysql-server libmysqlclient-dev
 ```
-****nferx_utils***
+
+****nferx_utils****
+
 ```
 sudo pip install git+https://github.com/lumenbiomics/nferx_utils
 ```
+
 ****mango_cache****
+```
 sudo pip install git+https://github.com/lumenbiomics/mongo_cache
 
 ```
