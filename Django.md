@@ -8,6 +8,8 @@ pip install django==1.9.5
 ```
 
 ## Extract code base
+
+****Download the codebase and extract it.****
 ```
 tar -xzvf 123.tgz
 ```
