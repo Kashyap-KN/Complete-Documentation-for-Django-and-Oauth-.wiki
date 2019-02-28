@@ -192,9 +192,63 @@ sudo service filebeat status
 
 ## Deployment using Ansible
 
+### Ansible
+
+Ansible is a configuration management and orchestration tool. It works as an IT automation engine. Ansible can be run directly from the command line without setting up any configuration files. You only need to install Ansible on the control server or node. It communicates and performs the required tasks using SSH. No other installation is required. This is different from other orchestration tools like Chef and Puppet where you have to install software both on the control and client nodes.
+
+Ansible uses configuration files called playbooks for a series of tasks. The playbooks are written in YAML syntax.
+
 ****We can use `Ansible` to deploy `Filebeat` and `Logstash` to designated servers.****
 
+****Install Ansible using following command****
+
+```
+sudo apt-get install ansible
+```
+### Configuring Ansible
+
+****Once you have Ansible installed, you can check using the following command:****
+
+```
+ansible --version
+```
+
+****The Configuration file for Ansible is present in `/etc/ansible/` .We can add the address of the remote machines in `hosts` file****
+
+![](https://i.imgur.com/7nXO7ya.png)
+
+****Create a file called `playbook.yml` in `ansible` directory:****
+
+```
+touch playbook.yml
+```
+
+****Add the following in `playbook.yml`****
+
+```
+---
+- hosts: all 
+  become: true
+  roles:
+          - basic
+```
+
+****Create the following directories. The Directory structure should look like this****
+
+![](https://i.imgur.com/R9tY4Yj.png)
+
+****`main.yml` is where we add commands to perform deployment. But before this we need to check if we are connected to all the servers****
+
+```
+ansible -m ping all
+```
+****Add the `filebeat` and `logstash` config files in `files` directory. The directory layout should look like this****
+
+![](https://i.imgur.com/qTAmzpq.png)
+
 ### Deploying filebeat
+
+****Add the following in `main.yml`****
 
 ```
 ---
@@ -213,7 +267,7 @@ sudo service filebeat status
       command: dpkg -i /tmp/filebeat-6.5.4-amd64.deb
 
     - name: Copying filebeat config
-      template: src=config_files/filebeat.yml dest=/etc/filebeat/filebeat.yml
+      template: src=/etc/ansible/roles/basic/files/filebeat.yml dest=/etc/filebeat/filebeat.yml
 
     - name: Stoping Filebeat
       command: service filebeat stop
@@ -226,19 +280,39 @@ sudo service filebeat status
 ```
 ### Deploying logstash
 
-****Download the public key using****
+****Deploy logstash to only the machine where you want to collect logs from servers.****
+
+****To Deploy logstash add the following in `main.yml`****
 
 ```
-wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch
+- name: "Installing Java8"
+  command: sudo apt-get install openjdk-8-jdk
+
+- name: "Getting Logstash Link"
+  command: wget -qO - https://artifacts.elastic.co/GPG-KEY-elasticsearch | sudo apt-key add -
+
+- name: "Installing Transport ca-certificates"
+  command: sudo apt-get install apt-transport-https ca-certificates -y
+
+- name: "Creating Logstash source list"
+  command: echo "deb https://artifacts.elastic.co/packages/6.x/apt stable main"| sudo tee -a /etc/apt/sources.list.d/elastic-6.x.list
+
+- name: "Installing Logstash"
+  command: sudo apt-get install logstash
+
+- name: "Configuring logstash.yml"
+  copy: src=/etc/ansible/roles/basic/files/logstash.yml dest=/etc/logstash/conf.d/logstash.yml owner=root group=root mode=0644
+       
 ```
 
-```
----
-- hosts: all 
-  gather_facts: false
-  become: yes 
+****Finally to deploy run the following command****
 
-  tasks:       
 ```
+ansible-playbook -K playbook.yml
+```
+
+****Then restart logstash in the central server to reread the config file****
+
+
 
 
