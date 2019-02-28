@@ -17,10 +17,18 @@ tar -xzvf 123.tgz
 
 ****You will need to install basic dependencies****
 
-MySQL
+****MySQL****
 ```
 sudo apt-get install libssl-dev
 sudo apt-get install mysql-server libmysqlclient-dev
+```
+****nferx_utils***
+```
+sudo pip install git+https://github.com/lumenbiomics/nferx_utils
+```
+****mango_cache****
+sudo pip install git+https://github.com/lumenbiomics/mongo_cache
+
 ```
 ****Install all dependencies present in `requirements.txt`****
 
