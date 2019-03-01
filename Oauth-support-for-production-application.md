@@ -16,8 +16,6 @@ pip install django-social-auth-app==3.1.0
 pip install social-auth-core==3.0.0 
 ```
 
-## DJANGO SOCIAL OAUTH :
-
 ## OAuth :
 OAuth is an open-standard authorization protocol or framework that describes how unrelated servers and services can safely allow authenticated acce ss to their assets without actually sharing the initial, related, single logon credential.
  
