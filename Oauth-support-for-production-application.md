@@ -212,4 +212,4 @@ LOGIN_REDIRECT_URL = '/'
 ```
 http://localhost:8000/login
 ```
-![](https://i.imgur.com/khqbvQh.png)
+![](https://i.imgur.com/BNTj4xM.png)
