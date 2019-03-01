@@ -1,0 +1,1 @@
+https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging
