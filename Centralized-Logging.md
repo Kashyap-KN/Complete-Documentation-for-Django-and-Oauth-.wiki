@@ -67,9 +67,9 @@ sudo apt-get install apt-transport-https
 ```
 echo "deb https://artifacts.elastic.co/packages/6.x/apt stable main" | sudo tee -a /etc/apt/sources.list.d/elastic-6.x.list
 ```
-****Run sudo apt-get update and the repository is ready for use. You can install it with:****
+****Install `logstash` using the following command:****
 ```
-sudo apt-get update && sudo apt-get install logstash
+sudo apt-get install logstash
 ```
 
 ****Try [official_page](https://www.elastic.co/guide/en/logstash/current/installing-logstash.html#installing-binary) for installation using Yum,Docker,etc.****
