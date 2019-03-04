@@ -36,38 +36,59 @@ Step 5: Django app calls the Gmail API with this access token.
 Step 6: The Gmail resource server returns your contacts if the access token is valid. (The token will be verified by the Gmail resource server)
 
 
-## Using Google OAuth in Django App : 
-****1. The link for google developer site is****
+
+# Using Google OAuth in Django App :
+
+****Login Credentials for Google:****
+
+`email` : abc@abc.com
+
+`password` : password 
+
+### STEP 1 
+
+****The link for google developer site is****
 
 https://console.cloud.google.com/apis/dashboard
 
+### STEP 2
 ****Click on Create project****
 
 ![](https://i.imgur.com/wMaalwc.png)
 
+### STEP 3
 ****Click on Create****
 
 ![](https://i.imgur.com/wqRzYyA.png)
 
-****2. Register Your App at the developer website and provide the url that requires oauth authentication as shown in the below image.****
+### STEP 4 
+
+****Register Your App at the developer website and provide the url that requires oauth authentication as shown in the below image.Then click on create****
+
 ```
-http://localhost:8000/auth/complete/google-oauth2/
+https://domain.nferx.com/complete/google-oauth2/
 ```
-****Then click on create****
 
 ![](https://i.imgur.com/IHkJPPM.png)
 
 
+### STEP 5
 ****Then you will get Client ID and Client secret key for your app.****
 
 ![](https://i.imgur.com/7C5orfo.jpg) 
+
+### STEP 6
      
-****3. Copy the Client ID and Secret Key in your "settings . py" file (For Example):****
-```    
+****Copy the Client ID and Secret Key in your "settings . py" file (For Example):****
+``` 
 SOCIAL_AUTH_GOOGLE_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 ```
-****4. Add the following in "settings.py" of your Django Project:****
+
+### STEP 7
+
+****Add the following in "settings.py" of your Django Project:****
+
 ```
 AUTHENTICATION_BACKENDS = (
 'social_core.backends.open_id.OpenIdAuth',  # for Google authentication
@@ -76,59 +97,84 @@ AUTHENTICATION_BACKENDS = (
 'django.contrib.auth.backends.ModelBackend',
 )
 ```
-****5. Make sure to specify LOGIN_URL, LOGIN_REDIRECT URL in "settings . py". LOGIN_REDIRECT_URL will be used to redirect the user after authenticating from Django Login and Social Auth and dont forget to add login button in your app in the Front End.****
+
+### STEP 8
+
+****Make sure to specify LOGIN_URL, LOGIN_REDIRECT URL in "settings . py". LOGIN_REDIRECT_URL will be used to redirect the user after authenticating from Django Login and Social Auth and dont forget to add login button in your app in the Front End.****
+
 ``` 
 LOGIN_URL = '/login'
 LOGIN_REDIRECT_URL = '/'
 ```
 
-****6. We are done, Now go to the URL with the app you have registered.****
+### STEP 9
+****We are done, Now go to the URL with the app you have registered.****
 ```
-http://localhost:8000/login
+https://domain.nferx.com/login/google-oauth2/
 ```
 ![](https://i.imgur.com/khqbvQh.png)
 
 
-## Setting up Linkedin OAuth in Django App : 
 
-****1. The link for linkedin developer site is****
+# Setting up Linkedin OAuth in Django App : 
+
+****Login Credentials for Linkedin:****
+
+`email` : abc@abc.com
+
+`password` : password
+
+### STEP 1
+
+****The link for linkedin developer site is****
 
 Ref : https://www.linkedin.com/developers/         
 
+### STEP 2
 
-****2. Click on Create app****
+****Click on Create app****
 
 ![](https://i.imgur.com/QEgppvr.png)
 
-****3. Provide the Information Regarding the App.****
+### STEP 3
+
+****Provide the Information Regarding the App.****
 
 ![](https://i.imgur.com/CAqcdGR.png)
 
+### STEP 4
 
-****4. Select Auth in the upper toolbar.****
+****Select Auth in the upper toolbar.****
 
 ![](https://i.imgur.com/UQPuF6R.png)
 
+### STEP 5
 
-****5. Add the redirect urls for your site as shown below****
+****Add the redirect urls for your site as shown below****
+
 ```
-https://pre-staging.nferx.com/complete/linkedin-oauth2/
-https://staging.nferx.com/complete/linkedin-oauth2/
+https://domain.nferx.com/complete/linkedin-oauth2/
 ```
 
 ![](https://i.imgur.com/ASwQoXk.png)
 
-****6 . Also you will be provided with the client ID and secret key for you App.****
+### STEP 6
+
+****Also you will be provided with the client ID and secret key for you App.****
 
 ![](https://i.imgur.com/PAC0IeK.png)
         
-****7. Copy the Client ID and Secret Key provided in your "settings . py" file (For Example):****
+### STEP 7
+
+****Copy the Client ID and Secret Key provided in your "settings . py" file (For Example):****
+
 ```
 SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY = '123dshuchcds7678ds'
 SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 ```
+### STEP 8
 
-****8. Add the following in "settings . py" of your Django Project:****
+****Add the following in "settings . py" of your Django Project:****
 
 ```
 AUTHENTICATION_BACKENDS = (
@@ -137,64 +183,87 @@ AUTHENTICATION_BACKENDS = (
 )
 ```
 
-****9. Make sure to specify LOGIN_URL, LOGIN_REDIRECT URL in "settings . py". LOGIN_REDIRECT_URL will be used to redirect the user after authenticating from Django Login and Social Auth and dont forget to add login button in your app in the Front End.****
+### STEP 9
+
+****Make sure to specify LOGIN_URL, LOGIN_REDIRECT URL in "settings . py". LOGIN_REDIRECT_URL will be used to redirect the user after authenticating from Django Login and Social Auth and dont forget to add login button in your app in the Front End.****
 
 ```
 LOGIN_URL = '/login'
 LOGIN_REDIRECT_URL = '/'
 ```
 
-****10. We are done, Now go to the URL with the app you have registered.****
+### STEP 10
+****We are done, Now go to the URL with the app you have registered.****
 
 ```
-https://pre-staging.nferx.com
-             or
-https://staging.nferx.com
+https://domain.nferx.com/login/linkedin-oauth2/
 ```
 
 ![](https://i.imgur.com/43dZzQb.png)
 
 
-## Using Facebook OAuth in Django App : 
-****1. The link for facebook developer site is****
+
+
+# Using Facebook OAuth in Django App : 
+
+****Login Credentials for Facebook:****
+
+`email` : abc@abc.com
+
+`password` : password
+
+### STEP 1
+
+****The link for facebook developer site is****
 
 https://developers.facebook.com/
+
+### STEP 2
 
 ****Click on My apps in top right hand corner****
 
 ![](https://i.imgur.com/IOyodJE.png)
 
+### STEP 3
+
 ****Click on Add new app****
 
 ![](https://i.imgur.com/6kCqnBh.png)
+
+### STEP 4
 
 ****Add the app name and your email address****
 
 ![](https://i.imgur.com/AgkAZ1h.png)
 
+### STEP 5
 
-****2.Add the details regarding your project****
+****Add the details regarding your project****
 
 ![](https://i.imgur.com/faoC5SM.png)
+
+### STEP 6
 
 ****Under Settings click advanced add the following****
 
 ![](https://i.imgur.com/ZQyJmkG.png)
 
+### STEP 7
+
 ****Then under facebook login in settings add the following****
 
 ![](https://i.imgur.com/3trROPG.png)
-
-****Note: Facebook app will work in production only if privacy policy url is updated in basic settings.****
      
+### STEP 8
 
-****3. Copy the Client ID and Secret Key in your "settings . py" file (For Example):****
+****Copy the Client ID and Secret Key in your "settings . py" file (For Example):****
 ```    
 SOCIAL_AUTH_FACEBOOK_KEY = ""
 SOCIAL_AUTH_FACEBOOK_SECRET = ""
 ```
+### STEP 9
 
-****4. Add the following in "settings.py" of your Django Project:****
+****Add the following in "settings.py" of your Django Project:****
 ```
 AUTHENTICATION_BACKENDS = (
 'social_core.backends.open_id.OpenIdAuth',  # for Google authentication
@@ -202,14 +271,23 @@ AUTHENTICATION_BACKENDS = (
 'django.contrib.auth.backends.ModelBackend',
 )
 ```
-****5. Make sure to specify LOGIN_URL, LOGIN_REDIRECT URL in "settings . py". LOGIN_REDIRECT_URL will be used to redirect the user after authenticating from Django Login and Social Auth and dont forget to add login button in your app in the Front End.****
+
+### STEP 10
+
+****Make sure to specify LOGIN_URL, LOGIN_REDIRECT URL in "settings . py". LOGIN_REDIRECT_URL will be used to redirect the user after authenticating from Django Login and Social Auth and dont forget to add login button in your app in the Front End.****
 ``` 
 LOGIN_URL = '/login'
 LOGIN_REDIRECT_URL = '/'
 ```
 
-****6. We are done, Now go to the URL with the app you have registered.****
+### STEP 11
+
+****We are done, Now go to the URL with the app you have registered.****
 ```
-http://localhost:8000/login
+https://domain.nferx.com/login/facebook
 ```
 ![](https://i.imgur.com/BNTj4xM.png)
+
+****Note :**** 
+- ****Facebook supports only `HTTPS`. It does not support `HTTP`.****
+- ****Facebook app will work in production only if privacy policy url is updated in basic settings.****
