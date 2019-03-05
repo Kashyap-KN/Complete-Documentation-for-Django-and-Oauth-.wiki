@@ -1,5 +1,136 @@
 # Documentation for OAuth implementation and usage
 
+## Adding OAuth for New Domains if App Already created 
+
+For Example to add ****`clincals-servers.nferx.com`****
+
+****To add the domain to support Google authentication****
+
+****Credentials****
+
+`Email` : 
+
+`Password` : 
+
+
+****Step 1****
+
+Go to this URL and click on the Project
+
+https://console.developers.google.com/apis/credentials
+
+
+****Step 2****
+
+Add the URL in Authorized orgins and and redirect URLS
+
+Under Authorized Javascript Origins , Add the Following
+```
+https://clinicals-servers.nferx.com
+```
+Under Authorized redirect URL , Add the Following
+```
+http://clinicals-servers.nferx.com/complete/google-oauth2/
+
+```
+****Step 3****
+
+Add the `AUTHENTICATION BACKENDS` in `settings.py`
+```
+AUTHENTICATION_BACKENDS = (
+'social_core.backends.open_id.OpenIdAuth',  # for Google authentication
+'social_core.backends.google.GoogleOpenId',  # for Google authentication
+'social_core.backends.google.GoogleOAuth2',  # for Google authentication
+'django.contrib.auth.backends.ModelBackend',
+)
+
+SOCIAL_AUTH_PIPELINE = ( 
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'app.views.social_auth.process_login',
+)
+```
+
+****Step 4:****
+
+Add the `Client ID` and `Secret Key` in `local_settings.py`
+
+```
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
+```
+
+****Step 5:****
+
+Restart Supervisor using the following command
+
+```
+sudo supervisorctl restart clinical_trails
+```
+
+### To add the domain to support Linkedin authentication
+
+****Credentials****
+
+`Email`: 
+
+`Password` : 
+
+
+****Step 1****
+
+Go to this URL and click on the your app. Then Select Auth in Upper ToolBar
+
+https://www.linkedin.com/developers/apps/
+
+
+****Step 2****
+
+Add the URL in redirect URLS
+
+Under redirect URL , Add the Following
+
+```
+http://clinicals-servers.nferx.com/complete/linkedin-oauth2/
+
+```
+****Step 3****
+
+Add the `AUTHENTICATION BACKENDS` in `settings.py`
+```
+AUTHENTICATION_BACKENDS = (
+'social_core.backends.linkedin.LinkedinOAuth2',  # for LinkedIn authentication 
+'django.contrib.auth.backends.ModelBackend',
+)
+
+SOCIAL_AUTH_PIPELINE = ( 
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'app.views.social_auth.process_login',
+)
+```
+
+****Step 4:****
+
+Add the `Client ID` and `Secret Key` in `local_settings.py`
+
+```
+SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
+SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
+```
+
+****Step 5:****
+
+Restart Supervisor using the following command
+
+```
+sudo supervisorctl restart clinical_trails
+```
+
 ## The Platform supports the following social auth providers
 - `Google`
 - `Linkedin`
@@ -96,6 +227,14 @@ AUTHENTICATION_BACKENDS = (
 'social_core.backends.google.GoogleOAuth2',  # for Google authentication
 'django.contrib.auth.backends.ModelBackend',
 )
+
+SOCIAL_AUTH_PIPELINE = ( 
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'app.views.social_auth.process_login',
+)
 ```
 
 ### STEP 8
@@ -180,6 +319,14 @@ SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 AUTHENTICATION_BACKENDS = (
 'social_core.backends.linkedin.LinkedinOAuth2',  # for LinkedIn authentication 
 'django.contrib.auth.backends.ModelBackend',
+)
+
+SOCIAL_AUTH_PIPELINE = ( 
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'app.views.social_auth.process_login',
 )
 ```
 
@@ -269,6 +416,14 @@ AUTHENTICATION_BACKENDS = (
 'social_core.backends.open_id.OpenIdAuth',  # for Google authentication
 'social_core.backends.facebook.FacebookOAuth2',
 'django.contrib.auth.backends.ModelBackend',
+)
+
+SOCIAL_AUTH_PIPELINE = ( 
+    'social_core.pipeline.social_auth.social_details',
+    'social_core.pipeline.social_auth.social_uid',
+    'social_core.pipeline.social_auth.social_user',
+    'social_core.pipeline.user.get_username',
+    'app.views.social_auth.process_login',
 )
 ```
 
