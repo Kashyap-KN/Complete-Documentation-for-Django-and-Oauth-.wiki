@@ -2,7 +2,7 @@
 
 ## Adding OAuth for New Domains if App Already created 
 
-For Example to add ****`clincals-servers.nferx.com`****
+For Example to add ****`clinical-trials.servers.nferx.com`****
 
 Note : For Creating a New app, refer to the later part of the documenatation.
 
@@ -28,11 +28,11 @@ Add the URL in Authorized orgins and and redirect URLS
 
 Under Authorized Javascript Origins , Add the Following
 ```
-https://clinicals-servers.nferx.com
+https://clinical-trials.servers.nferx.com
 ```
 Under Authorized redirect URL , Add the Following
 ```
-http://clinicals-servers.nferx.com/complete/google-oauth2/
+http://clinical-trials.servers.nferx.com/complete/google-oauth2/
 
 ```
 ****Step 3****
@@ -95,7 +95,7 @@ Add the URL in redirect URLS
 Under redirect URL , Add the Following
 
 ```
-http://clinicals-servers.nferx.com/complete/linkedin-oauth2/
+http://clinicals-trials.servers.nferx.com/complete/linkedin-oauth2/
 
 ```
 ****Step 3****
