@@ -1,5 +1,98 @@
 # CENTRALIZED LOGGING USING FILEBEAT AND LOGSTASH
 
+****Note : For Complete Information and Installtion of Filebeat and Logstash refer to the later part of the Documentation****
+
+## Setting up Filebeat in a new server 
+
+****Configure Filebeat :****
+
+****Example : To add a file called mongo.log**** 
+
+****Open `/etc/filebeat/filebeat.yml`****
+```
+=========================== Filebeat prospectors =============================
+
+filebeat.prospectors:
+- type: log
+  paths:
+    - /path/to/log/mongo.log
+    - /other/path/to/file
+  
+  fields:
+     app_id: mango_apps
+     
+################Closes file handler when a file gets rotated############
+  file_renamed: true 
+  close_inactive: 10m
+  scan_frequency: 30s
+
+max_procs: 2 #limit CPU usage to 200%
+
+=========================== Filebeat modules =============================
+filebeat.config.modules:
+   ###################Glob pattern for configuration loading##############
+   path: ${path.config}/modules.d/*.yml
+   ##################Set to true to enable config reloading##############
+   reload.enabled: false
+
+=========================== Logstash output ============================
+hosts: ["138.201.64.232:5046"]
+protocol: "http"
+```
+
+****Run ufw commands****
+
+```
+sudo ufw allow 80/tcp
+sudo ufw allow 5046
+```
+
+****Restart Filebeat****
+```
+sudo /etc/init.d/filebeat restart
+```
+
+****Configure Logstash :****
+
+****In Central machine where Logstash is Installed we can configure where the file should be stored****
+
+****Open `/etc/logstash/conf.d/logstash.conf`****
+
+```
+# Input Here
+input {
+    beats {
+        port => 5046
+          }
+      }
+
+# Manipulate Input
+filter {
+   if "mongo.log" in [source] {
+        mutate {
+           replace => ["[fields][app_id]", "mongo_apps"]
+         }
+       }
+    }
+
+#Output Here 
+output {
+   # xyz logs
+    if "xyz.log" in [source] {
+        file {
+            path => "/path/to/central_logs/%{[fields][env]}/%{[beat][name]}/%{[fields][app_id]}/mongo.%{+dd-MM-YYY}.log"
+            codec => line{format => "%{message}"}
+         }
+     }
+}
+```
+
+****Check Config file for syntax errors****
+```
+sudo service logstash configtest
+```
+
+## Complete Documentation for Centralized Logging
 ## Introduction 
 
 Logs are stored for each and every request made by the user. For each request, one server is assigned. To check for any event we need to search the particular server. This is where the Central  Logging System comes to play.
@@ -82,7 +175,7 @@ To configure Filebeat, you need to edit the configuration file. The default conf
 
 There’s also a full example configuration file called ****`filebeat.reference.yml`**** that shows all non-deprecated options.
 
-****Open filebeat.yml****
+****Open /etc/filebeat/filebeat.yml****
 ```
 =========================== Filebeat prospectors =============================
 
@@ -122,7 +215,7 @@ output.logstash:
 To configure Logstash, you create a config file that specifies which plugins you want to use and settings for each plugin. You can reference event fields in a configuration and use conditionals to process events when they meet certain criteria. When you run logstash, you use the ****-f**** to specify your config file.
 A Logstash config file has a separate section for each type of plugin you want to add to the event processing pipeline.
 
-****Open logstash.conf****
+****Open /etc/logstash/conf.d/logstash.conf****
 
 ```
 # Input Here
