@@ -1,10 +1,8 @@
 # Documentation for OAuth implementation and usage
 
-## Adding OAuth for New Domains if App Already created 
+Assuming ****`clinical-trials.servers.nferx.com`**** is a new Django setup and it's already running on some VM.
 
-For Example to add ****`clinical-trials.servers.nferx.com`****
-
-****To add the domain to support Google authentication****
+****Google Auth****
 
 ****Step 1****
 
@@ -13,20 +11,18 @@ Password will be found at Admin.
 
 ****Step 2****
 
-Go to this URL and click on the `nferXoauth` project
+Go to the following URL and click on the `nferXoauth` project
 
 https://console.developers.google.com/apis/credentials
 
 
 ****Step 2****
 
-Add the URL in Authorized orgins and and redirect URLS
-
-Under Authorized Javascript Origins , Add the Following
+Under `Authorized Javascript Origins` section, add the following url
 ```
 https://clinical-trials.servers.nferx.com
 ```
-Under Authorized redirect URL , Add the Following
+Under `Authorized redirect URL` section, add the following url
 ```
 http://clinical-trials.servers.nferx.com/complete/google-oauth2/
 ```
