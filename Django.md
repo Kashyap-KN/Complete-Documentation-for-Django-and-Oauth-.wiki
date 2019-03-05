@@ -7,12 +7,6 @@
 pip install django==1.9.5
 ```
 
-## Extract code base
-
-****Download the codebase and extract it.****
-```
-tar -xzvf 123.tgz
-```
 ## Dependencies
 
 ****You will need to install basic dependencies****
@@ -34,10 +28,23 @@ sudo pip install git+https://github.com/lumenbiomics/nferx_utils
 sudo pip install git+https://github.com/lumenbiomics/mongo_cache
 
 ```
+## Extract code base
+
+****Download the codebase and extract it.****
+
+```
+unzip nferx-api-master.zip
+```
+****`or`****
+****Clone the repo using****
+```
+https://github.com/lumenbiomics/nferx-api.git
+```
+
 ****Install all dependencies present in `requirements.txt`****
 
 ```
-cd project/web/
+cd nferx-api/web/
 sudo pip install -r requirements.txt
 
 ```
@@ -55,9 +62,17 @@ DATABASES['default']['NAME']
 DATABASES['default']['USER']
 DATABASES['default']['PASSWORD']
 ```
+
+****For Example****
+
+```
+DATABASES['default']['NAME'] = 'test_dev'
+DATABASES['default']['USER'] = 'root'
+DATABASES['default']['PASSWORD'] = '687>:"{L8w490r'
+```
 ## Apply Migrations
 ```
-cd /project/web
+cd /nferx-api/web
 sudo python manage.py makemigrations
 sudo python manage.py migrate
 ```
@@ -190,4 +205,67 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = ""
 ```
 SOCIAL_AUTH_GOOGLE_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
+```
+
+# Steps to update Django app
+
+### Step1: 
+
+Put hz django in maintainance mode by using Vishy's ansible script
+
+### Step2: 
+
+Connect to hz django server
+
+### Step 3: 
+
+Run 
+`sudo git fetch --tags`
+
+### Step 4:  
+
+Run
+`sudo git checkout <tag name>`
+
+### Step 5: 
+
+Apply migrations if there are any
+```  
+    cd /home/deepcompute/pre-staging/nferx-api/web/    
+    sudo python manage.py makemigrations
+    sudo python manage.py migrate
+```
+    
+### Step 6: 
+
+Restart supervisor
+
+```
+     sudo supervisorctl stop <supervisor-program-name>
+     sudo supervisorctl start <supervisor-program-name>
+```
+
+### Step 7: 
+
+Put hz django in ready mode by using Vishy's Ansible script
+
+1. Repeat the same for ovh django EXCEPT step5
+
+
+## Ansible script commands:
+
+1. Clone the repository https://github.com/lumenbiomics/nferx_Devops
+2. Check usage `./manage.sh`
+3. Command prototype
+
+```
+./manage.sh -s <setup> -c cluster -u <mode> -a <code> -p <password>
+```
+4. Maintainance mode example command
+```
+./manage.sh -s dev -c hz -u maint -a api -p passwd
+```
+5. Ready mode example command
+```
+./manage.sh -s dev -c hz -u ready -a api -p passwd
 ```
