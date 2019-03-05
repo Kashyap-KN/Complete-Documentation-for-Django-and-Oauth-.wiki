@@ -291,3 +291,8 @@ https://domain.nferx.com/login/facebook
 ****Note :**** 
 - ****Facebook supports only `HTTPS`. It does not support `HTTP`.****
 - ****Facebook app will work in production only if privacy policy url is updated in basic settings.****
+
+
+****For Better Understanding of Social Auth Ecosystem ,Please refer to the below resources****
+- ****[Python Social Auth Documentation](https://python-social-auth.readthedocs.io/en/latest/)****
+- ****[Python Social Auth - Github Repo](https://github.com/python-social-auth)****
