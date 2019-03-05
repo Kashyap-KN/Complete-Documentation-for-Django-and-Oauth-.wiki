@@ -16,11 +16,8 @@ Ref : [Setting up Ansible for Deployment](https://github.com/Kashyap-KN/Complete
 
 ****Step 2 :**** 
 
-Configure Filebeat
-
-Example : To add a file called mongo.log
-
 Open Filebeat config file 
+
 
 ```
 sudo vim /etc/filebeat/filebeat.yml
