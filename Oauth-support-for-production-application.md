@@ -4,20 +4,14 @@
 
 For Example to add ****`clinical-trials.servers.nferx.com`****
 
-Note : For Creating a New app, refer to the later part of the documenatation.
-
 ****To add the domain to support Google authentication****
 
-****Credentials****
-
-`Email` : 
-
-`Password` : 
-
+Log in to `dev@nference.net` for Google and `oauth_service@nference.net` for Linkedin
+Password will be found at Admin.
 
 ****Step 1****
 
-Go to this URL and click on the Project
+Go to this URL and click on the `nferXoauth` project
 
 https://console.developers.google.com/apis/credentials
 
@@ -34,31 +28,17 @@ Under Authorized redirect URL , Add the Following
 ```
 http://clinical-trials.servers.nferx.com/complete/google-oauth2/
 
-```
-****Step 3****
+****Step 3:****
 
-Add the `AUTHENTICATION BACKENDS` in `settings.py`
-```
-AUTHENTICATION_BACKENDS = (
-'social_core.backends.open_id.OpenIdAuth',  # for Google authentication
-'social_core.backends.google.GoogleOpenId',  # for Google authentication
-'social_core.backends.google.GoogleOAuth2',  # for Google authentication
-'django.contrib.auth.backends.ModelBackend',
-)
-
-SOCIAL_AUTH_PIPELINE = ( 
-    'social_core.pipeline.social_auth.social_details',
-    'social_core.pipeline.social_auth.social_uid',
-    'social_core.pipeline.social_auth.social_user',
-    'social_core.pipeline.user.get_username',
-    'app.views.social_auth.process_login',
-)
-```
+Copy the`Client ID` and `Secret Key`
 
 ****Step 4:****
+Click on `save` button
 
-Add the `Client ID` and `Secret Key` in `local_settings.py`
+****Step 5:****
+Add `Client ID` and `Secret Key` in local_settings.py where the clinical-trials.servers.nferx.com hosted
 
+Eg:
 ```
 SOCIAL_AUTH_GOOGLE_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
@@ -66,11 +46,8 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 
 ****Step 5:****
 
-Restart Supervisor using the following command
+Restart the Django app to effect the changes
 
-```
-sudo supervisorctl restart clinical_trails
-```
 
 ### To add the domain to support Linkedin authentication
 
