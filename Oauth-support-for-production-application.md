@@ -2,7 +2,7 @@
 
 Assuming ****`clinical-trials.servers.nferx.com`**** is a new Django setup and it's already running on some VM.
 
-### Google Auth
+## Google Auth
 
 ****Step 1****
 
@@ -50,7 +50,7 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 Restart the Django app to effect the changes
 
 
-### Linkedin Auth
+## Linkedin Auth
 
 ****Step 1****
 
@@ -58,7 +58,7 @@ Log in to `oauth_service@nference.net` for Linkedin. Password can be found at Ad
 
 ****Step 2****
 
-Go to this URL and click on the your app. Then Select Auth in Upper ToolBar
+Go to the following URL and click on the your app. Then Select Auth in Upper ToolBar
 
 https://www.linkedin.com/developers/apps/
 
@@ -88,7 +88,7 @@ SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 
 Restart the Django app to effect the changes
 
-## Creating a New App for Social Login 
+## Detailed Documentation 
 
 ## Install django social auth to support OAuth in backend
 ```
