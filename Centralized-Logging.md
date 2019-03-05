@@ -4,7 +4,7 @@
 
 ## Setting up Filebeat in a new server 
 
-****Step 1 : Install Filebeat
+****Step 1 : Install Filebeat****
 
 ****Step 2 : Configure Filebeat****
 
