@@ -4,7 +4,9 @@
 
 ## Setting up Filebeat in a new server 
 
-****Configure Filebeat :****
+****Step 1 : Install Filebeat
+
+****Step 2 : Configure Filebeat****
 
 ****Example : To add a file called mongo.log**** 
 
@@ -16,17 +18,20 @@ filebeat.prospectors:
 - type: log
   paths:
     - /path/to/log/mongo.log
-    - /other/path/to/file
   
   fields:
-     app_id: mango_apps
-     
+     app_id: mongo
+     #app_id: nferxapps
+     #app_id: dcapps
+     #app_id: dcapps2
+
+  Enable this to push only json serialized logs
+  #include_lines: ['^{']
+
 ################Closes file handler when a file gets rotated############
   file_renamed: true 
   close_inactive: 10m
   scan_frequency: 30s
-
-max_procs: 2 #limit CPU usage to 200%
 
 =========================== Filebeat modules =============================
 filebeat.config.modules:
@@ -35,73 +40,73 @@ filebeat.config.modules:
    ##################Set to true to enable config reloading##############
    reload.enabled: false
 
+#================================ General =====================================
+name: "hetzner" # the data provider of the VM. eg, Hetzner, Ovh, etc.,
+fields:
+  env: staging # environment dev/staging/production
+max_procs: 2 #limit CPU usage to 200%
+
 =========================== Logstash output ============================
-hosts: ["138.201.64.232:5046"]
-protocol: "http"
+output.logstash:
+  hosts: ["138.201.64.232:5046"] #ip address of central machine where logstash runs
+  protocol: "http"
 ```
 
-****Restart Filebeat****
+****Config Test****
+To check whether the syntax is valid or not.
 
-****Note : Do not restart filebeat if it is run using option `--config-reload-automatic` as Filebeat will read the config file automatically if any changes are made.****
+#TODO add the config test command
+
+****Restart Filebeat****
 ```
 sudo service filebeat restart
 ```
 
+****Note : Do not restart filebeat if it is run using option `--config-reload-automatic` as Filebeat will read the config file automatically if any changes are made.****
+
 ****Configure Logstash :****
 
-****In Central machine where Logstash is Installed we can configure where the file should be stored****
-
-****Run ufw commands****
-
-Ensure that port 5046 or any other port which you have configured has its firewall open to accept logs from Filebeat.
+step4
+Connect to central machine and add ufw rule to allow requests from mongo server where we configured filebeat.
 ```
-sudo ufw allow 80/tcp
-sudo ufw allow 5046
+sudo ufw allow from 97234.8972349.234
+```
+Step 5:
+Open the logstash conf file
+```
+sudo vim /etc/logstash/conf.d/logstash.conf
 ```
 
-****Open `/etc/logstash/conf.d/logstash.conf`****
+Step 6:
+Add the below config the output file location to store the logs of mongo app.
 
 ```
-# Input Here
-input {
-    beats {
-        port => 5046
-          }
-      }
-
-# Manipulate Input
-filter {
-   if "mongo.log" in [source] {
-        mutate {
-           replace => ["[fields][app_id]", "mongo_apps"]
-         }
-       }
-    }
-
 #Output Here 
 output {
-   # xyz logs
-    if "xyz.log" in [source] {
+   
+    if [fields][app_id] == 'mongo'  {
         file {
-            path => "/path/to/central_logs/%{[fields][env]}/%{[beat][name]}/%{[fields][app_id]}/mongo.%{+dd-MM-YYY}.log"
+            path => "/home/deepcompute/central_logs/%{[fields][env]}/%{[beat][name]}/%{[fields][app_id]}/mongo.%{+dd-MM-YYY}.log"
             codec => line{format => "%{message}"}
          }
      }
 }
 ```
-
-****Check Config file for syntax errors****
+Step 7
+Run the following command to check the syntax erros
 ```
 sudo service logstash configtest
 ```
 
-****Restart Logstash****
+Step 8:
+
+Restart Logstash
 ```
 sudo service logstash restart
 ```
 
+## Detailed documentation
 
-## Complete Documentation for Centralized Logging
 ## Introduction 
 
 Logs are stored for each and every request made by the user. For each request, one server is assigned. To check for any event we need to search the particular server. This is where the Central  Logging System comes to play.
