@@ -40,13 +40,6 @@ hosts: ["138.201.64.232:5046"]
 protocol: "http"
 ```
 
-****Run ufw commands****
-
-```
-sudo ufw allow 80/tcp
-sudo ufw allow 5046
-```
-
 ****Restart Filebeat****
 
 ****Note : Do not restart filebeat if it is run using option `--config-reload-automatic` as Filebeat will read the config file automatically if any changes are made.****
@@ -57,6 +50,14 @@ sudo /etc/init.d/filebeat restart
 ****Configure Logstash :****
 
 ****In Central machine where Logstash is Installed we can configure where the file should be stored****
+
+****Run ufw commands****
+
+Ensure that port 5046 or any other port which you have configured has its firewall open to accept logs from Filebeat.
+```
+sudo ufw allow 80/tcp
+sudo ufw allow 5046
+```
 
 ****Open `/etc/logstash/conf.d/logstash.conf`****
 
