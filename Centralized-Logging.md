@@ -4,13 +4,28 @@
 
 ## Setting up Filebeat in a new server 
 
-****Step 1 : Install Filebeat****
+****Step 1 :****
 
-****Step 2 : Configure Filebeat****
+Install Filebeat - [Filebeat Installation](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#installation)
 
-****Example : To add a file called mongo.log**** 
+****Step 2 :**** 
 
-****Open `/etc/filebeat/filebeat.yml`****
+Configure Filebeat
+
+Example : To add a file called mongo.log
+
+****Step 3 :****
+
+Open Filebeat config file 
+
+```
+sudo vim /etc/filebeat/filebeat.yml
+```
+
+****Step 4 :****
+
+Add the following 
+
 ```
 =========================== Filebeat prospectors =============================
 
@@ -52,32 +67,42 @@ output.logstash:
   protocol: "http"
 ```
 
-****Config Test****
-To check whether the syntax is valid or not.
+****Step 5 :****
 
-#TODO add the config test command
+To check syntax of filebeat config file run the following command
 
-****Restart Filebeat****
+```
+sudo filebeat test config
+```
+
+****Step 6 :****
+
+Restart Filebeat using the following command
+
 ```
 sudo service filebeat restart
 ```
 
 ****Note : Do not restart filebeat if it is run using option `--config-reload-automatic` as Filebeat will read the config file automatically if any changes are made.****
 
-****Configure Logstash :****
+****Step 7 :****
 
-step4
-Connect to central machine and add ufw rule to allow requests from mongo server where we configured filebeat.
+Configure Logstash by connecting to central machine(`logs.servers.nferx.com`).Add ufw rule to allow requests from mongo server where we configured filebeat.
+
 ```
 sudo ufw allow from 97234.8972349.234
 ```
-Step 5:
-Open the logstash conf file
+
+****Step 8 :****
+
+Open the logstash conf file using the following command
+
 ```
 sudo vim /etc/logstash/conf.d/logstash.conf
 ```
 
-Step 6:
+****Step 9 :****
+
 Add the below config the output file location to store the logs of mongo app.
 
 ```
@@ -92,15 +117,17 @@ output {
      }
 }
 ```
-Step 7
-Run the following command to check the syntax erros
+
+****Step 10 :****
+
+Run the following command to check the syntax errors
 ```
 sudo service logstash configtest
 ```
 
-Step 8:
+****Step 11 :****
 
-Restart Logstash
+Restart Logstash using the following command
 ```
 sudo service logstash restart
 ```
