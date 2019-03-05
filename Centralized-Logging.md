@@ -1,6 +1,6 @@
 # CENTRALIZED LOGGING USING FILEBEAT AND LOGSTASH
 
-****Note : For Complete Information and Installtion of Filebeat and Logstash refer to the later part of the Documentation****
+****Note : For Complete Information and Installation of Filebeat and Logstash refer to the later part of the Documentation****
 
 ## Setting up Filebeat in a new server 
 
