@@ -44,7 +44,7 @@ protocol: "http"
 
 ****Note : Do not restart filebeat if it is run using option `--config-reload-automatic` as Filebeat will read the config file automatically if any changes are made.****
 ```
-sudo /etc/init.d/filebeat restart
+sudo service filebeat restart
 ```
 
 ****Configure Logstash :****
@@ -94,6 +94,12 @@ output {
 ```
 sudo service logstash configtest
 ```
+
+****Restart Logstash****
+```
+sudo service logstash restart
+```
+
 
 ## Complete Documentation for Centralized Logging
 ## Introduction 
