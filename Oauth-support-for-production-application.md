@@ -2,7 +2,7 @@
 
 Assuming ****`clinical-trials.servers.nferx.com`**** is a new Django setup and it's already running on some VM.
 
-****Google Auth****
+### Google Auth
 
 ****Step 1****
 
@@ -16,7 +16,7 @@ Go to the following URL and click on the `nferXoauth` project
 https://console.developers.google.com/apis/credentials
 
 
-****Step 2****
+****Step 3****
 
 Under `Authorized Javascript Origins` section, add the following url
 ```
@@ -27,14 +27,16 @@ Under `Authorized redirect URL` section, add the following url
 https://clinical-trials.servers.nferx.com/complete/google-oauth2/
 ```
 
-****Step 3:****
+****Step 4:****
 
 Copy the`Client ID` and `Secret Key`
 
-****Step 4:****
+****Step 5:****
+
 Click on `save` button
 
-****Step 5:****
+****Step 6:****
+
 Add `Client ID` and `Secret Key` in local_settings.py where the clinical-trials.servers.nferx.com hosted
 
 Eg:
@@ -43,32 +45,25 @@ SOCIAL_AUTH_GOOGLE_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
 SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 ```
 
-****Step 5:****
+****Step 7:****
 
 Restart the Django app to effect the changes
 
 
-### To add the domain to support Linkedin authentication
-
-****Credentials****
-
-`Email`: 
-
-`Password` : 
-
+### Linkedin Auth
 
 ****Step 1****
+
 Log in to `oauth_service@nference.net` for Linkedin. Password can be found at Admin.
 
 ****Step 2****
+
 Go to this URL and click on the your app. Then Select Auth in Upper ToolBar
 
 https://www.linkedin.com/developers/apps/
 
 
-****Step 2****
-
-Add the URL in redirect URLS
+****Step 3****
 
 Under redirect URL , Add the Following
 
@@ -76,40 +71,22 @@ Under redirect URL , Add the Following
 http://clinicals-trials.servers.nferx.com/complete/linkedin-oauth2/
 
 ```
-****Step 3****
+****Step 4****
 
-Add the `AUTHENTICATION BACKENDS` in `settings.py`
-```
-AUTHENTICATION_BACKENDS = (
-'social_core.backends.linkedin.LinkedinOAuth2',  # for LinkedIn authentication 
-'django.contrib.auth.backends.ModelBackend',
-)
+Copy the `Client ID` and `Secret Key`.
 
-SOCIAL_AUTH_PIPELINE = ( 
-    'social_core.pipeline.social_auth.social_details',
-    'social_core.pipeline.social_auth.social_uid',
-    'social_core.pipeline.social_auth.social_user',
-    'social_core.pipeline.user.get_username',
-    'app.views.social_auth.process_login',
-)
-```
+****Step 5:****
 
-****Step 4:****
-
-Add the `Client ID` and `Secret Key` in `local_settings.py`
+Add the `Client ID` and `Secret Key` in `local_settings.py` where `clinical-trails.servers.nferx.com` is hosted. 
 
 ```
 SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY  ='44fd4145a8d85fda4ff1'
 SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = '2de7904bdefe32d315805d3b7daec7906cc0e9e7'
 ```
 
-****Step 5:****
+****Step 6:****
 
-Restart Supervisor using the following command
-
-```
-sudo supervisorctl restart clinical_trails
-```
+Restart the Django app to effect the changes
 
 ## Creating a New App for Social Login 
 
