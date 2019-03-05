@@ -1,15 +1,6 @@
 # Documentaion for Setting up Django for production environment
 
-##  Install Django
-
-****Currently we are using `django version 1.9.5`****
-```
-pip install django==1.9.5
-```
-
-## Dependencies
-
-****You will need to install basic dependencies****
+## Install Dependencies
 
 ****MySQL****
 ```
@@ -64,12 +55,109 @@ DATABASES['default']['USER']
 DATABASES['default']['PASSWORD']
 ```
 
-****For Example****
+****Example of `local_settings.py`****
 
 ```
+from settings import DATABASES
+DATABASES['default']['ENGINE'] = 'django.db.backends.mysql'
 DATABASES['default']['NAME'] = 'test_dev'
 DATABASES['default']['USER'] = 'root'
-DATABASES['default']['PASSWORD'] = '687>:"{L8w490r'
+DATABASES['default']['PASSWORD'] = ''
+DATABASES['default']['OPTIONS'] = {"init_command": "SET GLOBAL max_connections = 100000"}
+
+MONGO_CACHE = '' # Mongo cache URL
+
+# TODO Need to update based on your environment
+ADMIN_USER = '<ADMIN>' # Superuser of the application
+ADMIN_SECRET = '<ADMIN-SECRET>' # Get this from <http://localhost:<port>>/settings
+
+STATIC_ROOT = '/var/www/nferx_static_dev' # Static file location for nginx configuration
+
+# version number for css/js files
+REVISION_NUMBER = "v2"
+
+# Github auth url
+GITHUB_AUTH = '<GITHUB-AUTH>'
+
+##Social auth
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = ''
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = ''
+
+SOCIAL_AUTH_LINKED_OAUTH2_KEY = ""
+SOCIAL_AUTH_LINKED_OAUTH2_SECRET = ""
+
+# mongo db
+MONGO_HOST = ""
+MONGO_PORT = ""
+MONGO_USERNAME = ""
+MONGO_PASSWORD = ""
+MONGO_AUTH_SOURCE = ""
+MONGO_AUTH_MECHANISM = ""
+
+MONGO_BIONCO_DB = ""
+MONGO_FAERS_COLLECTIONS = ""
+
+MONGO_CACHE = ""
+MONGO_URL = "mongodb://nfer:udemandain@mongo2.servers.nferx.com:27017"
+FAERS_MONGO_INDEX = ""
+
+GENAPP_SRC = '/home/deepcompute/dev/nferxweb/html/base/static/genapp/genapp.js'
+APP_BASE_DIR = '/home/deepcompute/dev/nferxweb/html/'
+MONGO_CACHE = "mongodb://nfer:udemandain@mongo2.servers.nferx.com:27017"
+ADMIN_USER = "root"
+ADMIN_SECRET = ""
+SKIP_DATA_VERSION_CHECK = False
+CLIQUEMAP_SERVER = 'http://n3-r7.w2v.servers.nferx.com:9091'
+GITHUB_AUTH = ""
+ALLOWED_HOSTS = ['staging.nferx.com', "new-staging.nferx.com", 'staging1.nferx.com', '.nferx.com']
+DEBUG = False
+GET_VOCAB_MATCH_URL = 'http://nferdedupe.deepcompute.com:6789/rpc/json'
+ACCESS_ID = ""
+ACCESS_KEY = ""
+DOC2COLLECTION_FUNC_URL = 'https://doc2collection.nferx.com'
+ENTITY_DISTRIBUTION_PATH = 'nferx/entity_distribution/v8_entity_nn_results.csv'
+FIND_ENTITIES_URL = 'http://nferdedupe.deepcompute.com:9876'
+OPBEAT = {
+    'ORGANIZATION_ID': '',
+    'APP_ID': '',
+    'SECRET_TOKEN': '',
+}
+STOPWORDS_COLLECTION_ID = "root-stopwords"
+ADJACENCY_VERSION_URL = 'api/v1/adjgen/adjacency_gen'
+DEFAULT_DRUG_COLLECTION = "root-fda-approved-drugs"
+DOC2COLLECTION_FUNC_URL = 'https://doc2collection.nferx.com'
+ENTITY_DISTRIBUTION_COLLECTION = 'entity_distribution_v8'
+CACHES = {
+    'default': {
+        'BACKEND': 'redis_cache.RedisCache',
+        'LOCATION': '/var/run/redis/redis.sock',
+        'OPTIONS': {
+            'PASSWORD': ''
+            },
+        'TIMEOUT': None
+    },  
+}   
+SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
+    
+#TODO Need to add multiple redis urls
+HP_TCOL_SERVICE = ["http://hz-devgw.nferx.com"]
+
+HP_GATEWAY = ["http://hz-devgw.nferx.com"]
+HP_TEMPORAL_SERVICE = ["http://hz-devgw.nferx.com"]
+HP_TCOL_HOST_PREFIX = "dev"
+
+W2V_SERVERS = {}  
+SLICES = {}
+
+ADAGRAM_SERVERS = [
+    "http://n9-r1.w2v.servers.nferx.com:10001",
+    "http://n9-r2.w2v.servers.nferx.com:10001"
+]   
+ADJACENCY_LIVE_SERVERS = {
+    "corpus": ["https://dev-adj-service.nferx.com"]
+}
+SYNONYMS_SERVICE_URL = 'https://synonyms.nferx.com/api/synonyms/v1/get_synonyms'
+
 ```
 ## Apply Migrations
 ```
@@ -91,15 +179,6 @@ sudo python manage.py runserver 0.0.0.0:8080
 ****Open in browser:****
 http://localhost:8080
 
-## Note:
-****Update Admin details in Django settings to access Heatmap
-In `local_settings.py` update ADMIN_USER and ADMIN_SECRET with
-superuser username and secret key present in `http://localhost:<port>/settings` of application.
-Following lines need to be updated****
-```
-ADMIN_USER
-ADMIN_SECRET
-```
 ## Configuration of application in supervisor
 ****Supervisor website home page link:**** http://supervisord.org/
 
@@ -146,37 +225,71 @@ cd /etc/nginx/sites-enabled/
 Sample config file of nginx
 ```bash
 server {
-    listen 80;
-    server_name setup.com setup.com;
-    return 301 https://setup.com$request_uri;
+    listen 80; 
+    server_name dev.nferx.com www.dev.nferx.com;
+    return 301 https://dev.nferx.com$request_uri;
 }
 
-****setup example****
-upstream django_setup_name {
-    server 127.0.0.1:16657;
+# nferX dev 
+upstream django_nferx_dev {
+    keepalive 100;
+    server 127.0.0.1:16668;
 }
 
 server {
-    listen 443 ssl;
+    listen 443 ssl http2;
     charset utf-8;
 
-    server_name setup_name.com;
+    server_name dev.nferx.com;
 
-    ssl_certificate /etc/nginx/ssl/setup.com.crt;
-    ssl_certificate_key /etc/nginx/ssl/setup.com.key;
+    ssl_certificate /etc/nginx/ssl/digicert/star_nferx_com.pem;
+    ssl_certificate_key /etc/nginx/ssl/digicert/star_nferx_com.key;
 
-    client_max_body_size 75M;
+    client_max_body_size 100M;
+    gzip_disable "msie6";
+
+    gzip_vary on; 
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_buffers 16 8k; 
+    gzip_http_version 1.1;
+    gzip_types text/plain text/css application/json application/javascript application/x-javascript text/xml application/xml application/xml+rss text/javascript;
+
 
     location /static {
-        alias /var/www/setup_name_static;
+        alias /var/www/nferx_static_dev/static;
+        expires 7d; 
+    }   
+
+    location /app/ {
+        alias /var/www/nferx_static_dev/app/;
+
+    location /admin_static {
+        alias /var/www/nferx_static_dev;
     }
 
     location / {
-        uwsgi_pass  django_setup_name;
+        uwsgi_pass  django_nferx_dev;
         include     /etc/nginx/uwsgi_params;
         uwsgi_read_timeout 900s;
+    }   
+        
+    # For Word2vec API calls
+    location /high_performance/ {
+        proxy_pass http://hz-devgw.nferx.com/;
+        proxy_set_header HOST $host;
+        proxy_set_header X-Real_IP $remote_addr;
     }
+
+    # For Word2vec API calls
+    location /api/is_authenticated/ {
+        proxy_pass https://dev.nferx.com/api/is_authenticated;
+        proxy_set_header HOST $host;
+        proxy_set_header X-Real_IP $remote_addr;
+    }   
+        
 }
+
 ```
 ****To start Nginx:****
 ```bash
