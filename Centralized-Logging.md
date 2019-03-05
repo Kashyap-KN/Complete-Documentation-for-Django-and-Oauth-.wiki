@@ -48,6 +48,7 @@ sudo ufw allow 5046
 ```
 
 ****Restart Filebeat****
+****Note : Do not restart filebeat if it is run using option --config-reload-automatic****
 ```
 sudo /etc/init.d/filebeat restart
 ```
