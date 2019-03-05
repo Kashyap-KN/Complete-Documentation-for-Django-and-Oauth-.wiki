@@ -6,10 +6,12 @@ For Example to add ****`clinical-trials.servers.nferx.com`****
 
 ****To add the domain to support Google authentication****
 
-Log in to `dev@nference.net` for Google and `oauth_service@nference.net` for Linkedin
+****Step 1****
+
+Log in to `dev@nference.net` for Google.
 Password will be found at Admin.
 
-****Step 1****
+****Step 2****
 
 Go to this URL and click on the `nferXoauth` project
 
@@ -27,6 +29,7 @@ https://clinical-trials.servers.nferx.com
 Under Authorized redirect URL , Add the Following
 ```
 http://clinical-trials.servers.nferx.com/complete/google-oauth2/
+```
 
 ****Step 3:****
 
@@ -59,7 +62,9 @@ Restart the Django app to effect the changes
 
 
 ****Step 1****
+Log in to `oauth_service@nference.net` for Linkedin. Password can be found at Admin.
 
+****Step 2****
 Go to this URL and click on the your app. Then Select Auth in Upper ToolBar
 
 https://www.linkedin.com/developers/apps/
