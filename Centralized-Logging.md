@@ -8,6 +8,10 @@
 
 Install Filebeat - [Filebeat Installation](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#installation)
 
+ or
+
+To Deploy Filebeat to a remote server using Ansible - [Setting up Ansible for Deployment](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#deployment-using-ansible) 
+
 ****Step 2 :**** 
 
 Configure Filebeat
