@@ -6,11 +6,13 @@
 
 ****Step 1 :****
 
-Install Filebeat - [Filebeat Installation](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#installation)
+To Install Filebeat 
 
- or
+Ref : [Filebeat Installation](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#installation)  or
 
-To Deploy Filebeat to a remote server using Ansible - [Setting up Ansible for Deployment](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#deployment-using-ansible) 
+To Deploy Filebeat to a remote server using Ansible 
+
+Ref : [Setting up Ansible for Deployment](https://github.com/Kashyap-KN/Complete-Documentation-for-Django-and-Oauth-/wiki/Centralized-Logging#deployment-using-ansible) 
 
 ****Step 2 :**** 
 
@@ -18,15 +20,13 @@ Configure Filebeat
 
 Example : To add a file called mongo.log
 
-****Step 3 :****
-
 Open Filebeat config file 
 
 ```
 sudo vim /etc/filebeat/filebeat.yml
 ```
 
-****Step 4 :****
+****Step 3 :****
 
 Add the following 
 
@@ -71,7 +71,7 @@ output.logstash:
   protocol: "http"
 ```
 
-****Step 5 :****
+****Step 4 :****
 
 To check syntax of filebeat config file run the following command
 
@@ -79,7 +79,7 @@ To check syntax of filebeat config file run the following command
 sudo filebeat test config
 ```
 
-****Step 6 :****
+****Step 5 :****
 
 Restart Filebeat using the following command
 
@@ -89,7 +89,7 @@ sudo service filebeat restart
 
 ****Note : Do not restart filebeat if it is run using option `--config-reload-automatic` as Filebeat will read the config file automatically if any changes are made.****
 
-****Step 7 :****
+****Step 6 :****
 
 Configure Logstash by connecting to central machine(`logs.servers.nferx.com`).Add ufw rule to allow requests from mongo server where we configured filebeat.
 
@@ -97,7 +97,7 @@ Configure Logstash by connecting to central machine(`logs.servers.nferx.com`).Ad
 sudo ufw allow from 97234.8972349.234
 ```
 
-****Step 8 :****
+****Step 7 :****
 
 Open the logstash conf file using the following command
 
@@ -105,7 +105,7 @@ Open the logstash conf file using the following command
 sudo vim /etc/logstash/conf.d/logstash.conf
 ```
 
-****Step 9 :****
+****Step 8 :****
 
 Add the below config the output file location to store the logs of mongo app.
 
@@ -122,14 +122,14 @@ output {
 }
 ```
 
-****Step 10 :****
+****Step 9 :****
 
 Run the following command to check the syntax errors
 ```
 sudo service logstash configtest
 ```
 
-****Step 11 :****
+****Step 10 :****
 
 Restart Logstash using the following command
 ```
