@@ -24,7 +24,7 @@ https://clinical-trials.servers.nferx.com
 ```
 Under `Authorized redirect URL` section, add the following url
 ```
-http://clinical-trials.servers.nferx.com/complete/google-oauth2/
+https://clinical-trials.servers.nferx.com/complete/google-oauth2/
 ```
 
 ****Step 3:****
