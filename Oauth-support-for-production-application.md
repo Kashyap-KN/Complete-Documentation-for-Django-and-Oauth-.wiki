@@ -4,6 +4,8 @@
 
 For Example to add ****`clincals-servers.nferx.com`****
 
+Note : For Creating a New app, refer to the later part of the documenatation.
+
 ****To add the domain to support Google authentication****
 
 ****Credentials****
@@ -131,10 +133,7 @@ Restart Supervisor using the following command
 sudo supervisorctl restart clinical_trails
 ```
 
-## The Platform supports the following social auth providers
-- `Google`
-- `Linkedin`
-- `Facebook`
+## Creating a New App for Social Login 
 
 ## Install django social auth to support OAuth in backend
 ```
