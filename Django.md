@@ -193,6 +193,8 @@ Here we write config file of nginx
 ```
 cd /etc/nginx/sites-enabled/
 ```
+
+```
 # nferX pre_dev 
 upstream django_nferx_pre_dev {
     keepalive 100;
