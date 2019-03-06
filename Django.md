@@ -60,103 +60,73 @@ DATABASES['default']['PASSWORD']
 ```
 from settings import DATABASES
 DATABASES['default']['ENGINE'] = 'django.db.backends.mysql'
-DATABASES['default']['NAME'] = 'test_dev'
-DATABASES['default']['USER'] = 'root'
-DATABASES['default']['PASSWORD'] = ''
+DATABASES['default']['NAME'] = 'dev'
+DATABASES['default']['USER'] = 'deepcompute'
+DATABASES['default']['PASSWORD'] = 'sfsddjflsdjf'
 DATABASES['default']['OPTIONS'] = {"init_command": "SET GLOBAL max_connections = 100000"}
 
-MONGO_CACHE = '' # Mongo cache URL
+ADMIN_USER = 'root'
+ADMIN_SECRET = 'asfjsldjflsdfj' # Get this from https://pre-dev.nferx.com/settings
 
-# TODO Need to update based on your environment
-ADMIN_USER = '<ADMIN>' # Superuser of the application
-ADMIN_SECRET = '<ADMIN-SECRET>' # Get this from <http://localhost:<port>>/settings
+# Mongo details - to cache adagram responses
+MONGO_URL = mongodb://<username>:<password>@<dns.nferx.com>:<port>
 
-STATIC_ROOT = '/var/www/nferx_static_dev' # Static file location for nginx configuration
-
-# version number for css/js files
-REVISION_NUMBER = "v2"
-
-# Github auth url
-GITHUB_AUTH = '<GITHUB-AUTH>'
-
-##Social auth
-SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = ''
-SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = ''
-
-SOCIAL_AUTH_LINKED_OAUTH2_KEY = ""
-SOCIAL_AUTH_LINKED_OAUTH2_SECRET = ""
-
-# mongo db
-MONGO_HOST = ""
-MONGO_PORT = ""
-MONGO_USERNAME = ""
-MONGO_PASSWORD = ""
-MONGO_AUTH_SOURCE = ""
-MONGO_AUTH_MECHANISM = ""
-
-MONGO_BIONCO_DB = ""
-MONGO_FAERS_COLLECTIONS = ""
-
-MONGO_CACHE = ""
-MONGO_URL = ""
-FAERS_MONGO_INDEX = ""
-
-GENAPP_SRC = '/home/deepcompute/dev/nferxweb/html/base/static/genapp/genapp.js'
-APP_BASE_DIR = '/home/deepcompute/dev/nferxweb/html/'
-MONGO_CACHE = ""
-ADMIN_USER = "root"
-ADMIN_SECRET = ""
-SKIP_DATA_VERSION_CHECK = False
-CLIQUEMAP_SERVER = 'http://n3-r7.w2v.servers.nferx.com:9091'
-GITHUB_AUTH = ""
-ALLOWED_HOSTS = ['staging.nferx.com', "new-staging.nferx.com", 'staging1.nferx.com', '.nferx.com']
-DEBUG = False
-GET_VOCAB_MATCH_URL = 'http://nferdedupe.deepcompute.com:6789/rpc/json'
-ACCESS_ID = ""
-ACCESS_KEY = ""
-DOC2COLLECTION_FUNC_URL = 'https://doc2collection.nferx.com'
-ENTITY_DISTRIBUTION_PATH = 'nferx/entity_distribution/v8_entity_nn_results.csv'
-FIND_ENTITIES_URL = 'http://nferdedupe.deepcompute.com:9876'
-OPBEAT = {
-    'ORGANIZATION_ID': '',
-    'APP_ID': '',
-    'SECRET_TOKEN': '',
-}
-STOPWORDS_COLLECTION_ID = "root-stopwords"
-ADJACENCY_VERSION_URL = 'api/v1/adjgen/adjacency_gen'
-DEFAULT_DRUG_COLLECTION = "root-fda-approved-drugs"
-DOC2COLLECTION_FUNC_URL = 'https://doc2collection.nferx.com'
-ENTITY_DISTRIBUTION_COLLECTION = 'entity_distribution_v8'
-CACHES = {
-    'default': {
-        'BACKEND': 'redis_cache.RedisCache',
-        'LOCATION': '/var/run/redis/redis.sock',
-        'OPTIONS': {
-            'PASSWORD': ''
-            },
-        'TIMEOUT': None
-    },  
-}   
-SESSION_ENGINE = 'django.contrib.sessions.backends.cached_db'
-    
-#TODO Need to add multiple redis urls
-HP_TCOL_SERVICE = ["http://hz-devgw.nferx.com"]
-
+# Highperformance cluster
+HP_TCOL_HOST_PREFIX = "dev"
+HP_REDIS_SERVICE = ["http://hz-devgw.nferx.com"]
+HP_ES_SERVICE = ["http://hz-devgw.nferx.com"]
 HP_GATEWAY = ["http://hz-devgw.nferx.com"]
 HP_TEMPORAL_SERVICE = ["http://hz-devgw.nferx.com"]
-HP_TCOL_HOST_PREFIX = "dev"
 
-W2V_SERVERS = {}  
-SLICES = {}
+# Social oauth
+SOCIAL_AUTH_GOOGLE_OAUTH2_KEY = "12345-12345.apps.googleusercontent.com"
+SOCIAL_AUTH_GOOGLE_OAUTH2_SECRET = "dsf234fdsW_08rEu4D"
 
-ADAGRAM_SERVERS = [
+SOCIAL_AUTH_LINKEDIN_OAUTH2_KEY = "338428089fjsdhf"
+SOCIAL_AUTH_LINKEDIN_OAUTH2_SECRET = "dbfsd38u9efw"
+
+SOCIAL_AUTH_FACEBOOK_KEY = '2364973289740832740'
+SOCIAL_AUTH_FACEBOOK_SECRET = 'u39r0fds8fudusf09n'
+
+# Dcapps UI
+STATIC_ROOT = '/var/www/nferx_static_pre_dev' # Static file location for nginx configuration
+GENAPP_SRC = '/home/deepcompute/pre_dev/nferxweb/html/base/static/genapp/genapp.js'
+APP_BASE_DIR = '/home/deepcompute/pre_dev/nferxweb/html/'
+
+#=============== Micro services ====================#
+# Micro services
+ADAGRAM_SERVERS = [ 
     "http://n9-r1.w2v.servers.nferx.com:10001",
     "http://n9-r2.w2v.servers.nferx.com:10001"
-]   
+]
+
+# My Adjacency
 ADJACENCY_LIVE_SERVERS = {
     "corpus": ["https://dev-adj-service.nferx.com"]
 }
+ADJACENCY_VERSION_URL = 'api/v1/adjgen/adjacency_gen'
+
+# Synonyms
 SYNONYMS_SERVICE_URL = 'https://synonyms.nferx.com/api/synonyms/v1/get_synonyms'
+
+# Doc2collection
+DOC2COLLECTION_FUNC_URL = 'https://doc2collection.nferx.com'
+
+FIND_ENTITIES_URL = 'http://nferdedupe.deepcompute.com:9876'
+
+#================ Miscellaneous ======================#
+
+# Github keys info for nferx client tool download
+GITHUB_AUTH = "12345abc"
+ACCESS_ID = "sdfsdfdsgsdgdsg"
+ACCESS_KEY = "sdiofjsduf89fdsu8dsfu0dsfu09"
+
+
+# Entity distribution
+ENTITY_DISTRIBUTION_PATH = 'nferx/entity_distribution/v8_entity_nn_results.csv'
+ENTITY_DISTRIBUTION_COLLECTION = 'entity_distribution_v8'
+
+STOPWORDS_COLLECTION_ID = "root-stopwords"
 
 ```
 ## Apply Migrations
@@ -219,31 +189,24 @@ sudo apt-get install nginx
 ****Configuring nginx****
 
 Here we write config file of nginx
-```bash
+
+```
 cd /etc/nginx/sites-enabled/
 ```
-Sample config file of nginx
-```bash
+# nferX pre_dev 
+upstream django_nferx_pre_dev {
+    keepalive 100;
+    server 127.0.0.1:16669;
+}
+
 server {
     listen 80; 
-    server_name dev.nferx.com www.dev.nferx.com;
-    return 301 https://dev.nferx.com$request_uri;
-}
-
-# nferX dev 
-upstream django_nferx_dev {
-    keepalive 100;
-    server 127.0.0.1:16668;
-}
-
-server {
-    listen 443 ssl http2;
+    #listen 443 ssl http2;
     charset utf-8;
+    server_name hz-dev-dcapps.nferx.com www.hz-dev-dcapps.nferx.com pre-dev.nferx.com www.pre-dev.nferx.com;
 
-    server_name dev.nferx.com;
-
-    ssl_certificate /etc/nginx/ssl/digicert/star_nferx_com.pem;
-    ssl_certificate_key /etc/nginx/ssl/digicert/star_nferx_com.key;
+    #ssl_certificate /etc/nginx/ssl/digicert/star_nferx_com.pem;
+    #ssl_certificate_key /etc/nginx/ssl/digicert/star_nferx_com.key;
 
     client_max_body_size 100M;
     gzip_disable "msie6";
@@ -257,40 +220,32 @@ server {
 
 
     location /static {
-        alias /var/www/nferx_static_dev/static;
+        alias /var/www/nferx_static_pre_dev/static;
         expires 7d; 
     }   
 
     location /app/ {
-        alias /var/www/nferx_static_dev/app/;
+        alias /var/www/nferx_static_pre_dev/app/;
+    }   
 
     location /admin_static {
-        alias /var/www/nferx_static_dev;
-    }
-
-    location / {
-        uwsgi_pass  django_nferx_dev;
+        alias /var/www/nferx_static_pre_dev;
+    }   
+    location / { 
+        uwsgi_pass  django_nferx_pre_dev;
         include     /etc/nginx/uwsgi_params;
         uwsgi_read_timeout 900s;
-    }   
-        
+    }
+  
     # For Word2vec API calls
     location /high_performance/ {
         proxy_pass http://hz-devgw.nferx.com/;
         proxy_set_header HOST $host;
         proxy_set_header X-Real_IP $remote_addr;
-    }
-
-    # For Word2vec API calls
-    location /api/is_authenticated/ {
-        proxy_pass https://dev.nferx.com/api/is_authenticated;
-        proxy_set_header HOST $host;
-        proxy_set_header X-Real_IP $remote_addr;
     }   
-        
 }
-
 ```
+
 ****To start Nginx:****
 ```bash
 sudo /etc/init.d/nginx start
