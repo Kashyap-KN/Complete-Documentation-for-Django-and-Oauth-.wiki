@@ -98,12 +98,12 @@ MONGO_BIONCO_DB = ""
 MONGO_FAERS_COLLECTIONS = ""
 
 MONGO_CACHE = ""
-MONGO_URL = "mongodb://nfer:udemandain@mongo2.servers.nferx.com:27017"
+MONGO_URL = ""
 FAERS_MONGO_INDEX = ""
 
 GENAPP_SRC = '/home/deepcompute/dev/nferxweb/html/base/static/genapp/genapp.js'
 APP_BASE_DIR = '/home/deepcompute/dev/nferxweb/html/'
-MONGO_CACHE = "mongodb://nfer:udemandain@mongo2.servers.nferx.com:27017"
+MONGO_CACHE = ""
 ADMIN_USER = "root"
 ADMIN_SECRET = ""
 SKIP_DATA_VERSION_CHECK = False
